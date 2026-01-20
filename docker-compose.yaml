@@ -15,12 +15,12 @@ services:
       - STRAVA_LOG_LEVEL=${STRAVA_LOG_LEVEL:-INFO}
     volumes:
       - strava-data:/data
-    networks:
-      - homeassistant
+    # networks:
+    #   - homeassistant
 
 volumes:
   strava-data:
 
-networks:
-  homeassistant:
-    external: true
+# networks:
+#   homeassistant:
+#     external: true
