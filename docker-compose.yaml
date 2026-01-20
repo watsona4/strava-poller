@@ -1,0 +1,26 @@
+services:
+  strava-poller:
+    build: .
+    container_name: strava-poller
+    restart: unless-stopped
+    environment:
+      - STRAVA_CLIENT_ID=${STRAVA_CLIENT_ID}
+      - STRAVA_CLIENT_SECRET=${STRAVA_CLIENT_SECRET}
+      - STRAVA_REFRESH_TOKEN=${STRAVA_REFRESH_TOKEN}
+      - STRAVA_HA_URL=${STRAVA_HA_URL:-http://homeassistant:8123}
+      - STRAVA_HA_WEBHOOK_ID=${STRAVA_HA_WEBHOOK_ID}
+      - STRAVA_HA_TOKEN=${STRAVA_HA_TOKEN:-}
+      - STRAVA_ACTIVITIES_INTERVAL=${STRAVA_ACTIVITIES_INTERVAL:-900}
+      - STRAVA_PHOTOS_ENABLED=${STRAVA_PHOTOS_ENABLED:-true}
+      - STRAVA_LOG_LEVEL=${STRAVA_LOG_LEVEL:-INFO}
+    volumes:
+      - strava-data:/data
+    networks:
+      - homeassistant
+
+volumes:
+  strava-data:
+
+networks:
+  homeassistant:
+    external: true
